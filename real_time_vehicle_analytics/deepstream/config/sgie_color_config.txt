@@ -1,0 +1,12 @@
+[property]
+gpu-id=0
+onnx-file=models/vehicle_color_classifier.onnx
+model-engine-file=models/vehicle_color_classifier.engine
+labelfile-path=models/color_labels.txt
+batch-size=16
+network-mode=2
+gie-unique-id=2
+process-mode=2
+network-type=1
+operate-on-gie-id=1
+operate-on-class-ids=0;1;2;3

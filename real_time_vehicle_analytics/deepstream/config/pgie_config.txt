@@ -1,0 +1,14 @@
+[property]
+gpu-id=0
+onnx-file=models/vehicle_detector.onnx
+model-engine-file=models/vehicle_detector.engine
+labelfile-path=models/vehicle_labels.txt
+batch-size=1
+network-mode=2
+num-detected-classes=4
+gie-unique-id=1
+process-mode=1
+network-type=0
+cluster-mode=2
+[class-attrs-all]
+pre-cluster-threshold=0.35

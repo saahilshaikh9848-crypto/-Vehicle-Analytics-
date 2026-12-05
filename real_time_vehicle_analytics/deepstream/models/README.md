@@ -1,0 +1,1 @@
+Add compatible model files and labels here: vehicle_detector.onnx, vehicle_labels.txt, vehicle_color_classifier.onnx, color_labels.txt. These are placeholders; pretrained weights are not included. Update config tensor names, dimensions, class IDs and preprocessing for the actual models.

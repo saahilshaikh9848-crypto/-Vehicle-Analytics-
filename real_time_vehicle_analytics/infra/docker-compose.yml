@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: vehicle_analytics
+      POSTGRES_USER: vehicle_user
+      POSTGRES_PASSWORD: vehicle_dev_password
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vehicle_user -d vehicle_analytics"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: ../backend
+    environment:
+      DATABASE_URL: postgresql://vehicle_user:vehicle_dev_password@postgres:5432/vehicle_analytics
+      CORS_ORIGINS: http://localhost:5173
+    ports: ["8000:8000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  mediamtx:
+    image: bluenviron/mediamtx:1
+    ports: ["8554:8554", "8888:8888", "8889:8889", "8189:8189/udp"]
+volumes:
+  pgdata:

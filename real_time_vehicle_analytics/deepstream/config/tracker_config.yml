@@ -1,0 +1,13 @@
+BaseConfig:
+  minDetectorConfidence: 0.0
+  minTrackerConfidence: 0.2
+  enableBatchProcess: 1
+  enableTrackingIdReset: 0
+TargetManagement:
+  enableBboxUnClipping: 1
+  maxTargetsPerStream: 150
+  probationAge: 3
+  maxShadowTrackingAge: 30
+DataAssociator:
+  dataAssociatorType: 0
+  minMatchingScore4Overall: 0.0
